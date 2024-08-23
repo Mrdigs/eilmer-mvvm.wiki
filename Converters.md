@@ -7,11 +7,11 @@ Converters are designed to be reusable. That is, a single instance can be used b
 
 But there are many scenarios where storing some kind of state relating to a specific binding is useful or even necessary. This is the purpose of the _bindingContext_ parameter in both the _convertFrom_ and _convertTo_ methods, which is an instance of `BindingContext` and contains two methods for this purpose:-
 
-#### `setAttribute(key: any, value: any)`
+**`setAttribute(key: any, value: any)`**
 
 Stores an arbitrary value in a `Map` which can later be retrieved from the same `BindingContext`.
 
-#### `getAttribute(key: any)`
+**`getAttribute(key: any)`**
 
 Retrieves a previously stored value in the same `BindingContext`.
 
