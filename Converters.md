@@ -27,6 +27,7 @@ This is the kind of scenario that is begging for a Converter to solve, so lets i
 type WithID<T> = { id: number; value: T };
 
 class UidConverter<T extends object> implements IConverter<T[], WithID<T>[]> {
+
   convertFrom(viewModelValue: T[], ctx: BindingContext): WithID<T>[] {
     // Load or inititialize a Map to store the IDs against the values
     // Plus a count which we can increment every time an unknown value is found
@@ -72,3 +73,39 @@ class UidConverter<T extends object> implements IConverter<T[], WithID<T>[]> {
   }
 }
 ```
+
+Now we have a generic converter which assigns a unique id to each array element that can be used as a key, and remains consistent across re-renders so the component can remove elements, add elements, or sort the array with no rendering issues:
+
+```typescript
+const userViewModel = {
+  users: [new User("Alice"), new User("Bob"), new User("Charlie")],
+};
+
+const usersConverter = new UidConverter<User>();
+
+function App() {
+  const [users, setUsers] = useBinding(userViewModel, "users", usersConverter);
+
+  const removeUser = (user: WithID<User>) => {
+    return () => {
+      setUsers(
+        users.filter((userWithId) => {
+          return userWithId.id !== user.id;
+        })
+      );
+    };
+  };
+
+  return (
+    <ul>
+      {users.map((userWithId) => (
+        <li key={userWithId.id}>
+          {userWithId.value.name}{" "}
+          <button onClick={removeUser(userWithId)}>x</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
