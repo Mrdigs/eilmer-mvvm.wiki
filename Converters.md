@@ -74,7 +74,7 @@ class UidConverter<T extends object> implements IConverter<T[], WithID<T>[]> {
 }
 ```
 
-Now we have a generic converter which assigns a unique id to each array element that can be used as a key, and remains consistent across re-renders so the component can remove elements, add elements, or sort the array with no rendering issues:
+Now we have a generic converter which assigns a unique id to each array element that can be used as a key, and remains consistent across re-renders so the component can remove elements, add elements, or sort the array with no rendering issues, and can be used throughout the application wherever needed:
 
 ```typescript
 const userViewModel = {
