@@ -84,6 +84,7 @@ const userViewModel = {
 const usersConverter = new UidConverter<User>();
 
 function App() {
+  // The type of "users" is WithID<User>[], due to the type inference in useBinding
   const [users, setUsers] = useBinding(userViewModel, "users", usersConverter);
 
   const removeUser = (user: WithID<User>) => {
