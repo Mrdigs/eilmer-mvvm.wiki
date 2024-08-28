@@ -110,3 +110,24 @@ function App() {
 }
 ```
 
+### Built-in Converters
+
+Eilmer ships with a handful of built-in converters for common use cases.
+
+#### DateTimeConverter
+
+A general purpose date/time converter implementation class that converts between a `Date` and a `string` representation of the date using `Intl.DateTimeFormat`.
+
+##### Usage
+
+
+
+#### isoDateConverter
+
+#### isoDateTimeConverter
+
+#### numberConverter
+
+A converter instance 
+
+#### notConverter
