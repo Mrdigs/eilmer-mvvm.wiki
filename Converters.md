@@ -23,3 +23,52 @@ But what if the values in the array do not have any kind of unique identifier? S
 
 This is the kind of scenario that is begging for a Converter to solve, so lets implement one:
 
+```typescript
+type WithID<T> = { id: number; value: T };
+
+class UidConverter<T extends object> implements IConverter<T[], WithID<T>[]> {
+  convertFrom(viewModelValue: T[], ctx: BindingContext): WithID<T>[] {
+    // Load or inititialize a Map to store the IDs against the values
+    // Plus a count which we can increment every time an unknown value is found
+    const store = this.getStore(ctx);
+    let count = this.getCount(ctx);
+
+    try {
+      return viewModelValue.map((eachValue) => {
+        if (!store.has(eachValue)) {
+          store.set(eachValue, ++count);
+        }
+        return { id: store.get(eachValue) as number, value: eachValue };
+      });
+    } finally {
+      // Ensure our count and store are saved
+      this.setCount(ctx, count);
+      this.setStore(ctx, store);
+    }
+  }
+
+  // If the array is written back to the view model, we just need to
+  // unwrap the elements to the original format
+  convertTo(viewValue: WithID<T>[], _ctx: BindingContext): T[] {
+    return viewValue.map((eachValue) => eachValue.value);
+  }
+
+  getCount(ctx: BindingContext): number {
+    return ctx.getAttribute("count") || 0;
+  }
+
+  setCount(ctx: BindingContext, count: number) {
+    ctx.setAttribute("count", count);
+  }
+
+  getStore(ctx: BindingContext): Map<T, number> {
+    // Note we are using a WeakMap here so that the context can be
+    // garbage collected once we are done with the binding
+    return ctx.getAttribute("map") || new WeakMap<T, number>();
+  }
+
+  setStore(ctx: BindingContext, store: Map<T, number>) {
+    ctx.setAttribute("map", store);
+  }
+}
+```
